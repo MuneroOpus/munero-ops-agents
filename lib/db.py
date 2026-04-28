@@ -30,5 +30,6 @@ def insert(table: str, rows: list[dict] | dict) -> list[dict]:
     url = f"{SUPABASE_URL}/rest/v1/{table}"
     with httpx.Client(timeout=30) as client:
         resp = client.post(url, headers=_headers(), json=rows)
-        resp.raise_for_status()
+        if not resp.is_success:
+            raise RuntimeError(f"Supabase {resp.status_code} on {table}: {resp.text}")
         return resp.json()
