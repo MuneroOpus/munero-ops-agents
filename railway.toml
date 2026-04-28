@@ -1,0 +1,23 @@
+[build]
+builder = "nixpacks"
+
+# Railway cron services — create 3 separate Railway services from this repo,
+# one per agent, and set the schedule + start command in the Railway dashboard.
+#
+# Inspector service:
+#   Start command : python -m agents.inspector
+#   Cron schedule : 0 * * * *        (every hour at :00)
+#
+# Reviewer service:
+#   Start command : python -m agents.reviewer
+#   Cron schedule : 5 * * * *        (every hour at :05)
+#
+# Historian service:
+#   Start command : python -m agents.historian
+#   Cron schedule : 0 9 * * *        (daily 09:00 UTC)
+#
+# Env vars required on all services:
+#   N8N_BASE_URL, N8N_API_KEY,
+#   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY,
+#   ANTHROPIC_API_KEY,
+#   SLACK_BOT_TOKEN, SLACK_OPS_CHANNEL
